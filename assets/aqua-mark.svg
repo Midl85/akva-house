@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94 68" fill="none">
+<defs>
+ <linearGradient id="eave" x1="0.07" y1="0.8" x2="0.67" y2="0.06"><stop stop-color="#ff7800"/><stop offset=".48" stop-color="#ff9a19"/><stop offset="1" stop-color="#ff6600"/></linearGradient>
+ <linearGradient id="facet" x1="0" x2="0.9" y1="0.1" y2="1"><stop stop-color="#e74700"/><stop offset=".45" stop-color="#ff6a00"/><stop offset="1" stop-color="#f75300"/></linearGradient>
+ <linearGradient id="roof" x1="0.14" y1=".04" x2="0.7" y2=".98"><stop stop-color="#ff8f00"/><stop offset=".44" stop-color="#ff7400"/><stop offset="1" stop-color="#fa5400"/></linearGradient>
+ <linearGradient id="sea" x1=".63" y1=".06" x2=".28" y2="1"><stop stop-color="#064492"/><stop offset=".36" stop-color="#006cbe"/><stop offset=".73" stop-color="#22bcf7"/><stop offset="1" stop-color="#0052a6"/></linearGradient>
+ <linearGradient id="tide" x1=".2" y1=".95" x2=".9" y2=".1"><stop stop-color="#003a95"/><stop offset=".55" stop-color="#008ed3"/><stop offset="1" stop-color="#58d8fd"/></linearGradient>
+</defs>
+<path d="M37 3 65 21v-7l7-1.6v13.2L93 50H74Z" fill="url(#roof)"/>
+<path d="M37 3 74 50h19L68 42Z" fill="#e84e00" opacity=".34"/>
+<path d="M1 50 31 6q1.6-2.2 3.4-.1L68 50H55L32.8 20 13.1 50Z" fill="url(#eave)"/>
+<path d="M32.8 20 34.4 5.9 68 50H55Z" fill="url(#facet)"/>
+<path d="M33 28c-6 10-14 18.4-14 25a14.6 14.6 0 0 0 15 14c-8-6.2-5.3-11.4-1.7-17.5L38 39Z" fill="url(#sea)"/>
+<path d="M40.5 42C37 48 32.6 56.3 29.7 56.3c-.9 0-.8-1.4 0-3.3-5.1 8.6-.4 14 4.5 14A14.3 14.3 0 0 0 48 53.1c0-3.7-3.8-11-7.5-16.2Z" fill="url(#tide)"/>
+<path d="M23 51c-.5 3.2-.3 4.8 1.4 7" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>
+</svg>

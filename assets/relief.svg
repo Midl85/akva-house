@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="480" viewBox="0 0 1180 480" fill="none" stroke="#4387bb" stroke-width="1">
+ <defs>
+  <g id="elevation">
+   <path d="M398 -430C960 -238 772 -109 640 86S776 356 975 300 1196 382 1474 570"/>
+   <path d="M398 -440C993 -250 780 -88 655 92S778 332 969 280 1180 365 1472 555"/>
+   <path d="M398 -450C1015 -273 802 -66 670 98S781 307 962 260 1164 348 1470 540"/>
+   <path d="M398 -460C1040 -289 828 -49 685 104S782 285 956 240 1148 331 1468 525"/>
+  </g>
+ </defs>
+ <use href="#elevation"/><use href="#elevation" transform="translate(-65 76)"/><use href="#elevation" transform="translate(-130 152)"/>
+ <use href="#elevation" transform="translate(-195 228)"/><use href="#elevation" transform="translate(-260 304)"/><use href="#elevation" transform="translate(-325 380)"/>
+ <use href="#elevation" transform="translate(65 -76)"/><use href="#elevation" transform="translate(130 -152)"/><use href="#elevation" transform="translate(195 -228)"/><use href="#elevation" transform="translate(260 -304)"/>
+</svg>
