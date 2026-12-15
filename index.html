@@ -14,9 +14,12 @@
   <link rel="preload" href="assets/engineering.webp" as="image">
   <link rel="preload" href="assets/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/manrope-lat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="interiors.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=daecc2a265">
+  <link rel="stylesheet" href="interiors.css?v=3496e63c04">
+  <link rel="stylesheet" href="depth.css?v=42938f2c99">
+  <link rel="stylesheet" href="quote-print.css?v=8199b511a2">
+  <script defer src="quote-print.js?v=ef2f64e069"></script>
+  <script defer src="app.js?v=d09004af73"></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Аква Хаус","telephone":["+79265057673","+79853511000"],"email":"info@gk-aquahouse.ru","areaServed":["Московская область","Тульская область"],"address":{"@type":"PostalAddress","addressCountry":"RU","addressRegion":"Московская область","addressLocality":"Старая Ситня","streetAddress":"ул. Совхозная, д. 2б"}}
   </script>
@@ -56,6 +59,7 @@
 <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2c-2 4-7 8-7 13a7 7 0 0 0 14 0c0-5-5-9-7-13Z"/><path d="M8.5 15a4 4 0 0 0 3 3.5"/></symbol>
 
 </svg>
+<a href="#main" class="skip-main">К содержанию</a>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="AquaHouse, главная"><img src="assets/aqua-house.svg" width="302" height="68" alt="AquaHouse"></a>
@@ -68,12 +72,12 @@
     </nav>
     <div class="header-actions">
       <a class="phone" href="tel:+79265057673" aria-label="Позвонить +7 926 050-76-73"><svg class="icon"><use href="#phone"/></svg><span>+7 (926) 050-76-73</span></a>
-      <button class="btn outline" data-lead="0">Заказать звонок</button>
+      <a class="btn outline calc-shortcut" href="#prices"><svg class="icon" aria-hidden="true"><use href="#calc"/></svg>Рассчитать</a>
       <button class="menu-toggle" aria-label="Открыть меню" aria-controls="navigation" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
-<main>
+<main id="main" tabindex="-1">
 <section class="drawing" aria-labelledby="drilling-title">
   <div class="wrap drawing-inner">
     <div class="drawing-copy">
@@ -86,7 +90,7 @@
       <h1 id="drilling-title">Бурение скважин<br>на воду <span>под ключ<svg aria-hidden="true" viewBox="0 0 295 20" fill="none" preserveAspectRatio="none">
         <path pathLength="1" d="M3 15 Q119 -2 292 9 M46 18 Q173 3 266 12"/>
       </svg></span></h1>
-      <p>Установим насос и проведём воду в дом.<br>Выезд инженера и смета — бесплатно.</p>
+      <p>Бурение с обсадкой <strong>от 3 000 ₽/м</strong>. Установим насос и проведём воду в дом. Выезд инженера и смета бесплатно.</p>
     </div>
     <div class="drawing-art">
       <img src="assets/engineering.webp" width="1450" height="967" alt="Буровая установка на фоне чертежа загородного дома" fetchpriority="high">
@@ -103,7 +107,7 @@
           <img src="assets/work.webp" width="42" height="42" alt="">
           <img src="assets/example3.webp" width="42" height="42" alt="">
           <img src="assets/example10.webp" width="42" height="42" alt="">
-        </span>Наши работы
+        </span>Наши работы<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
       </a>
     </div>
   </div>
@@ -129,15 +133,16 @@
         <label for="depth">Глубина скважины</label>
         <div class="stepper">
           <button type="button" aria-label="Уменьшить глубину на 1 метр" data-meters="-1">−</button>
-          <span><input id="depth-number" type="number" value="50" min="25" max="250" inputmode="numeric" aria-label="Глубина скважины в метрах"> м</span>
+          <span><input id="depth-number" type="number" value="50" min="25" max="250" step="1" required inputmode="numeric" aria-label="Глубина скважины в метрах" aria-describedby="depth-feedback"> м</span>
           <button type="button" aria-label="Увеличить глубину на 1 метр" data-meters="1">+</button>
         </div>
       </div>
       <div class="ruler">
-        <input id="depth" type="range" min="25" max="250" step="1" value="50">
+        <input id="depth" type="range" min="25" max="250" step="1" value="50" aria-describedby="depth-feedback">
         <div class="scale" aria-hidden="true"></div>
         <div class="pointer" aria-hidden="true"></div>
       </div>
+      <p id="depth-feedback" role="status" aria-atomic="true"></p>
     </div>
 
     <div class="meter-price" aria-live="polite" aria-atomic="true">
@@ -146,9 +151,13 @@
       <span id="formula"></span>
     </div>
     <div class="meter-submit">
-      <button class="btn" data-lead="1"><svg class="icon" aria-hidden="true"><use href="#calc"/></svg>Получить смету</button>
+      <button class="btn" data-lead="1"><svg class="icon" aria-hidden="true"><use href="#calc"/></svg>Открыть смету</button>
       <button class="help-depth" data-lead="6" data-detail="Помочь определить глубину скважины">Не знаю глубину</button>
     </div>
+  </div>
+  <div class="wrap meter-note">
+    <span>Насос, автоматику и подвод воды в дом считаем отдельно.</span>
+    <a class="jump" href="ceny.html#tariffs">Сравнить варианты <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
   <div class="wrap specifications" id="specs" hidden>
     <fieldset>
@@ -165,7 +174,7 @@
       <p>ПНД — внутренняя труба из пищевого пластика.</p>
     </div>
     <div class="estimate-options">
-      <p>Цена предварительная. Насос, автоматику и подвод воды к дому считаем отдельно.</p>
+      <p>Предварительный расчёт</p>
       <div class="save-quote"><button id="copy-quote">Скопировать расчёт</button><button id="print-quote">Распечатать</button></div>
       <output id="copy-status"></output>
     </div>
@@ -174,7 +183,6 @@
 <section class="well" id="well-section" aria-labelledby="well-title">
   <div class="wrap well-layout">
     <div class="well-heading">
-      <span class="kicker">Скважина в разрезе</span>
       <h2 id="well-title">Как вода попадает <em>в дом</em></h2>
     </div>
     <figure class="well-figure">
@@ -200,13 +208,12 @@
           <li class="aquifer">Водоносный<br>известняк</li>
         </ol>
       </div>
-      <figcaption>Схема условная. Состав и глубина слоёв зависят от участка.</figcaption>
     </figure>
     <div class="well-description">
       <ol class="well-steps">
         <li>
           <h3>Приток из известняка</h3>
-          <p>Вода движется по трещинам в известняке и поступает в скважину. Обсадная труба изолирует верхний водоносный слой.</p>
+          <p>На схеме вода поступает в скважину по трещинам в известняке. Обсадная труба изолирует верхний слой воды. Глубина и состав пород зависят от участка.</p>
         </li>
         <li>
           <h3>Подъём воды</h3>
@@ -221,9 +228,9 @@
     </div>
   </div>
 </section>
-<script defer src="well-flow.js"></script>
+<script defer src="well-flow.js?v=9242a8ff6e"></script>
 <section class="wrap house-section block" id="services">
-    <div class="house-title"><span class="kicker">Наши услуги</span><h2>Как устроен<br><em>загородный дом</em></h2></div>
+    <div class="house-title"><h2>Как устроен<br><em>загородный дом</em></h2></div>
     <div class="house">
       <img src="assets/cutaway.webp" alt="Разрез участка со скважиной, водопроводом, отоплением и канализацией" loading="lazy" width="1360" height="907">
       <button class="spot" aria-label="Бурение скважин" data-system="0" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg><span>Бурение скважин</span></button><button class="spot" aria-label="Водоснабжение" data-system="1" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg><span>Водоснабжение</span></button><button class="spot" aria-label="Канализация" data-system="2" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg><span>Канализация</span></button><button class="spot" aria-label="Отопление" data-system="3" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg><span>Отопление</span></button>
@@ -259,7 +266,7 @@
     <div><strong>2 <small>области</small></strong><p>Московская и Тульская</p></div>
   </div>
 </section><section class="wrap projects block ">
-    <div class="section-top"><div><span class="kicker">Фотографии с объектов</span><h2>Наши работы</h2></div><a class="jump" href="raboty.html">Все работы<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    <div class="section-top"><h2>Наши работы</h2><a class="jump" href="raboty.html">Все работы<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
     <div class="project-grid">
     <button data-gallery="0" data-group="0" data-job="2" data-story="Буровая установка в рабочем положении. Для подъезда и подъёма мачты оставляем свободное место рядом со скважиной." data-title="Бурение на участке">
         <span class="shot"><img loading="lazy" class="" src="assets/work.webp" alt=""><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></span></span>
@@ -269,9 +276,26 @@
         <span class="shot"><img loading="lazy" class="" src="assets/example10.webp" alt=""><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></span></span>
         <span class="shot-copy"><small>Отопление</small><b>Котельная в доме</b></span></button>
     </div>
-  </section><section class="wrap faq block" id="faq">
+  </section><section class="customer-story" aria-label="Отзыв и фотографии заказчика">
+  <div class="wrap story-layout">
+    <div class="story-photos">
+      <a href="assets/reviews/00-1.webp" data-story-photo data-title="Людмила Милованова" aria-label="Увеличить фото. Буровая установка в саду">
+        <img loading="lazy" decoding="async" src="assets/reviews/00-1.webp" alt="Буровая установка в саду">
+        <span class="zoom"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></span></a><a href="assets/reviews/00-0.webp" data-story-photo data-title="Людмила Милованова" aria-label="Увеличить фото. Скважина на участке и траншея">
+        <img loading="lazy" decoding="async" src="assets/reviews/00-0.webp" alt="Скважина на участке и траншея">
+        <span class="zoom"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></span></a>
+    </div>
+    <div class="customer-words">
+      <div class="byline"><span class="star-line" role="img" aria-label="Оценка 5 из 5">
+  <span><svg class="review-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.1 2.67a1 1 0 0 1 1.8 0l2.55 5.57 6.09.7a1 1 0 0 1 .55 1.74l-4.5 4.12 1.22 6a1 1 0 0 1-1.47 1.06L12 18.83l-5.34 3.03a1 1 0 0 1-1.47-1.06l1.22-6-4.5-4.12a1 1 0 0 1 .55-1.74l6.09-.7Z"/></svg><svg class="review-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.1 2.67a1 1 0 0 1 1.8 0l2.55 5.57 6.09.7a1 1 0 0 1 .55 1.74l-4.5 4.12 1.22 6a1 1 0 0 1-1.47 1.06L12 18.83l-5.34 3.03a1 1 0 0 1-1.47-1.06l1.22-6-4.5-4.12a1 1 0 0 1 .55-1.74l6.09-.7Z"/></svg><svg class="review-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.1 2.67a1 1 0 0 1 1.8 0l2.55 5.57 6.09.7a1 1 0 0 1 .55 1.74l-4.5 4.12 1.22 6a1 1 0 0 1-1.47 1.06L12 18.83l-5.34 3.03a1 1 0 0 1-1.47-1.06l1.22-6-4.5-4.12a1 1 0 0 1 .55-1.74l6.09-.7Z"/></svg><svg class="review-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.1 2.67a1 1 0 0 1 1.8 0l2.55 5.57 6.09.7a1 1 0 0 1 .55 1.74l-4.5 4.12 1.22 6a1 1 0 0 1-1.47 1.06L12 18.83l-5.34 3.03a1 1 0 0 1-1.47-1.06l1.22-6-4.5-4.12a1 1 0 0 1 .55-1.74l6.09-.7Z"/></svg><svg class="review-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.1 2.67a1 1 0 0 1 1.8 0l2.55 5.57 6.09.7a1 1 0 0 1 .55 1.74l-4.5 4.12 1.22 6a1 1 0 0 1-1.47 1.06L12 18.83l-5.34 3.03a1 1 0 0 1-1.47-1.06l1.22-6-4.5-4.12a1 1 0 0 1 .55-1.74l6.09-.7Z"/></svg></span><span style="width:100%"><svg class="review-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.1 2.67a1 1 0 0 1 1.8 0l2.55 5.57 6.09.7a1 1 0 0 1 .55 1.74l-4.5 4.12 1.22 6a1 1 0 0 1-1.47 1.06L12 18.83l-5.34 3.03a1 1 0 0 1-1.47-1.06l1.22-6-4.5-4.12a1 1 0 0 1 .55-1.74l6.09-.7Z"/></svg><svg class="review-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.1 2.67a1 1 0 0 1 1.8 0l2.55 5.57 6.09.7a1 1 0 0 1 .55 1.74l-4.5 4.12 1.22 6a1 1 0 0 1-1.47 1.06L12 18.83l-5.34 3.03a1 1 0 0 1-1.47-1.06l1.22-6-4.5-4.12a1 1 0 0 1 .55-1.74l6.09-.7Z"/></svg><svg class="review-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.1 2.67a1 1 0 0 1 1.8 0l2.55 5.57 6.09.7a1 1 0 0 1 .55 1.74l-4.5 4.12 1.22 6a1 1 0 0 1-1.47 1.06L12 18.83l-5.34 3.03a1 1 0 0 1-1.47-1.06l1.22-6-4.5-4.12a1 1 0 0 1 .55-1.74l6.09-.7Z"/></svg><svg class="review-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.1 2.67a1 1 0 0 1 1.8 0l2.55 5.57 6.09.7a1 1 0 0 1 .55 1.74l-4.5 4.12 1.22 6a1 1 0 0 1-1.47 1.06L12 18.83l-5.34 3.03a1 1 0 0 1-1.47-1.06l1.22-6-4.5-4.12a1 1 0 0 1 .55-1.74l6.09-.7Z"/></svg><svg class="review-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.1 2.67a1 1 0 0 1 1.8 0l2.55 5.57 6.09.7a1 1 0 0 1 .55 1.74l-4.5 4.12 1.22 6a1 1 0 0 1-1.47 1.06L12 18.83l-5.34 3.03a1 1 0 0 1-1.47-1.06l1.22-6-4.5-4.12a1 1 0 0 1 .55-1.74l6.09-.7Z"/></svg></span>
+</span><a href="https://yandex.ru/maps/org/akvakhaus/29026176831/reviews/" target="_blank" rel="noopener noreferrer"><img class="yandex-pin" src="assets/yandex-maps.svg" width="21" height="24" alt="">Яндекс Карты <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></a></div>
+      <blockquote>«От созвона с менеджером до  того момента когда потекла вода, прошло буквально пару дней!»</blockquote>
+      <p><strong>Людмила Милованова</strong> <time datetime="2026-05-28">28 мая 2026 г.</time></p>
+      <a class="jump" data-story-link href="otzyvy.html#review-0">Читать отзыв полностью <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+</section><section class="wrap faq block" id="faq">
     <div class="faq-aside">
-      <span class="kicker">Консультация</span>
       <h2>Вопросы<br> и ответы</h2>
       <button class="btn outline" data-lead="0" data-question>Задать свой вопрос</button>
     </div>
@@ -298,14 +322,14 @@
       </details>
       <details>
         <summary>Сколько стоит выезд инженера?<svg class="icon"><use href="#plus"/></svg></summary>
-        <p>Выезд, предварительный осмотр участка и расчёт стоимости бесплатны. Оставьте номер и название населённого пункта, чтобы согласовать время встречи.</p>
+        <p>Выезд, предварительный осмотр участка и расчёт стоимости бесплатны. Позвоните и назовите населённый пункт, чтобы согласовать время встречи.</p>
         <button class="text-btn" data-lead="6">Договориться о выезде</button>
       </details>
     </div>
   </section>
 <section class="visit-banner paper"><div class="wrap">
-    <div><span class="kicker">Выезд инженера</span><h2>Начнём с осмотра<br><em>вашего участка</em></h2>
-      <p>Инженер приедет, проверит условия на месте и составит смету. Выезд и расчёт бесплатны.</p>
+    <div><h2>Начнём с осмотра<br><em>вашего участка</em></h2>
+      <p>Инженер проверит подъезд, поможет выбрать место для работ и составит смету. Выезд и расчёт бесплатны.</p>
       <button class="btn primary" data-lead="6" >Пригласить инженера <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
     </div><img loading="lazy" class="" src="assets/plate-visit.webp" alt="Каска инженера на чертежах загородного дома">
   </div></section>
@@ -346,12 +370,19 @@
 <dialog id="order" aria-labelledby="form-title">
   <button class="close" aria-label="Закрыть форму" data-close><svg class="icon"><use href="#cross"/></svg></button>
   <div class="dialog-body">
-    <div class="form-brand"><img src="assets/aqua-mark.svg" width="40" height="32" alt="AquaHouse"></div>
+    <img class="demo-logo" src="assets/aqua-house.svg" width="160" height="36" alt="AquaHouse">
     <h2 id="form-title">Связаться с нами</h2>
-    <p>Это демоверсия. Для консультации позвоните в «Аква Хаус» или напишите на почту.</p>
+    <p id="demo-hint"></p>
     <div id="estimate-copy" hidden></div>
-    <a class="btn primary" style="color:white" href="tel:+79265057673">+7 (926) 050-76-73</a>
-    <a class="btn outline" style="margin-top:12px" id="demo-email" href="mailto:info@gk-aquahouse.ru">Написать на почту</a>
+    <p id="estimate-notice" hidden>Насос, автоматика и подвод воды в дом оплачиваются отдельно. Точную глубину определим во время бурения.</p>
+    <div id="demo-save" hidden>
+      <button type="button" class="jump" id="demo-copy"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>Скопировать</button>
+      <button type="button" class="jump" id="demo-print"><svg class="icon" aria-hidden="true"><use href="#print"/></svg>Печать / PDF</button>
+    </div>
+    <output id="demo-status"></output>
+    <a class="btn primary" href="tel:+79265057673"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>+7 (926) 050-76-73</a>
+    <a class="btn outline" id="demo-email" href="mailto:info@gk-aquahouse.ru">Написать на почту</a>
+
   </div>
 </dialog>
 <dialog id="policy" aria-labelledby="policy-title">

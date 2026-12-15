@@ -14,9 +14,12 @@
   <link rel="preload" href="assets/work.webp" as="image">
   <link rel="preload" href="assets/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/manrope-lat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="interiors.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=daecc2a265">
+  <link rel="stylesheet" href="interiors.css?v=3496e63c04">
+  <link rel="stylesheet" href="depth.css?v=42938f2c99">
+  <link rel="stylesheet" href="quote-print.css?v=8199b511a2">
+  <script defer src="quote-print.js?v=ef2f64e069"></script>
+  <script defer src="app.js?v=d09004af73"></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Аква Хаус","telephone":["+79265057673","+79853511000"],"email":"info@gk-aquahouse.ru","areaServed":["Московская область","Тульская область"],"address":{"@type":"PostalAddress","addressCountry":"RU","addressRegion":"Московская область","addressLocality":"Старая Ситня","streetAddress":"ул. Совхозная, д. 2б"}}
   </script>
@@ -56,6 +59,7 @@
 <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2c-2 4-7 8-7 13a7 7 0 0 0 14 0c0-5-5-9-7-13Z"/><path d="M8.5 15a4 4 0 0 0 3 3.5"/></symbol>
 
 </svg>
+<a href="#main" class="skip-main">К содержанию</a>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="AquaHouse, главная"><img src="assets/aqua-house.svg" width="302" height="68" alt="AquaHouse"></a>
@@ -68,12 +72,12 @@
     </nav>
     <div class="header-actions">
       <a class="phone" href="tel:+79265057673" aria-label="Позвонить +7 926 050-76-73"><svg class="icon"><use href="#phone"/></svg><span>+7 (926) 050-76-73</span></a>
-      <button class="btn outline" data-lead="0">Заказать звонок</button>
+      <a class="btn outline calc-shortcut" href="ceny.html#prices"><svg class="icon" aria-hidden="true"><use href="#calc"/></svg>Рассчитать</a>
       <button class="menu-toggle" aria-label="Открыть меню" aria-controls="navigation" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
-<main>
+<main id="main" tabindex="-1">
 <nav class="crumbs wrap" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span aria-current="page">Отзывы</span></nav><section class="wrap review-page">
   <h1>Отзывы <em>на 5 звёзд</em></h1>
   <div class="review-layout">
@@ -719,8 +723,8 @@
     </div>
   </div>
 </section><section class="visit-banner paper"><div class="wrap">
-    <div><span class="kicker">Выезд инженера</span><h2>Начнём с осмотра<br><em>вашего участка</em></h2>
-      <p>Инженер приедет, проверит условия на месте и составит смету. Выезд и расчёт бесплатны.</p>
+    <div><h2>Начнём с осмотра<br><em>вашего участка</em></h2>
+      <p>Инженер проверит подъезд, поможет выбрать место для работ и составит смету. Выезд и расчёт бесплатны.</p>
       <button class="btn primary" data-lead="6" >Пригласить инженера <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
     </div><img loading="lazy" class="" src="assets/plate-visit.webp" alt="Каска инженера на чертежах загородного дома">
   </div></section>
@@ -761,12 +765,19 @@
 <dialog id="order" aria-labelledby="form-title">
   <button class="close" aria-label="Закрыть форму" data-close><svg class="icon"><use href="#cross"/></svg></button>
   <div class="dialog-body">
-    <div class="form-brand"><img src="assets/aqua-mark.svg" width="40" height="32" alt="AquaHouse"></div>
+    <img class="demo-logo" src="assets/aqua-house.svg" width="160" height="36" alt="AquaHouse">
     <h2 id="form-title">Связаться с нами</h2>
-    <p>Это демоверсия. Для консультации позвоните в «Аква Хаус» или напишите на почту.</p>
+    <p id="demo-hint"></p>
     <div id="estimate-copy" hidden></div>
-    <a class="btn primary" style="color:white" href="tel:+79265057673">+7 (926) 050-76-73</a>
-    <a class="btn outline" style="margin-top:12px" id="demo-email" href="mailto:info@gk-aquahouse.ru">Написать на почту</a>
+    <p id="estimate-notice" hidden>Насос, автоматика и подвод воды в дом оплачиваются отдельно. Точную глубину определим во время бурения.</p>
+    <div id="demo-save" hidden>
+      <button type="button" class="jump" id="demo-copy"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>Скопировать</button>
+      <button type="button" class="jump" id="demo-print"><svg class="icon" aria-hidden="true"><use href="#print"/></svg>Печать / PDF</button>
+    </div>
+    <output id="demo-status"></output>
+    <a class="btn primary" href="tel:+79265057673"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>+7 (926) 050-76-73</a>
+    <a class="btn outline" id="demo-email" href="mailto:info@gk-aquahouse.ru">Написать на почту</a>
+
   </div>
 </dialog>
 <dialog id="policy" aria-labelledby="policy-title">

@@ -1,0 +1,8 @@
+/* Keep range feedback in the flow, below both the field and the ruler. */
+#depth-feedback{margin:0;color:#ffcf91;font-size:.875rem;line-height:1.45;font-weight:650;text-wrap:pretty}
+#depth-feedback:not(:empty){padding-top:8px}
+.options #depth-feedback{color:#8e4007}
+.stepper #depth-number[aria-invalid=true]{box-shadow:0 2px #ff9237}
+.options .stepper #depth-number[aria-invalid=true]{box-shadow:0 2px #a94400}
+#prices [data-lead="1"]:disabled,#prices .save-quote button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.stepper #depth-number,#total{font-variant-numeric:tabular-nums}

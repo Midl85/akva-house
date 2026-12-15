@@ -1,0 +1,31 @@
+.estimate-sheet{display:none}
+@page estimate{size:A4 portrait;margin:17mm}
+@media print{
+  html:has(.estimate-sheet){overflow:visible}
+  body:has(>.estimate-sheet){page:estimate}
+  body:has(>.estimate-sheet)>:not(.estimate-sheet),
+  body:has(>.estimate-sheet) dialog::backdrop{display:none!important}
+  .print-sheet.estimate-sheet{
+    display:flex;flex-direction:column;min-height:250mm;white-space:normal;
+    color:var(--ink);font:500 11.5pt/1.5 Manrope,Arial,sans-serif;
+    font-variant-numeric:tabular-nums;print-color-adjust:exact;-webkit-print-color-adjust:exact
+  }
+  .estimate-brand,.estimate-total,.estimate-contact div{
+    display:flex;align-items:center;justify-content:space-between;gap:4mm
+  }
+  .estimate-brand{padding-bottom:6mm;border-bottom:.45mm solid var(--blue);text-align:right;font-size:10.5pt;font-weight:700}
+  .estimate-brand img{width:48mm;height:auto}
+  .estimate-brand time{display:block;color:var(--copy);font-weight:500}
+  .estimate-sheet h1{font-size:25pt;line-height:1.15;letter-spacing:-.03em;margin:12mm 0 7mm}
+  .estimate-sheet dl{display:grid;grid-template-columns:42% 58%;margin:0}
+  .estimate-sheet :is(dt,dd){margin:0;border-bottom:.25mm solid #c8d6e2;padding:3.6mm 0}
+  .estimate-sheet dt,.estimate-sheet p{color:var(--copy)}
+  .estimate-sheet dd{text-align:right;font-weight:730}
+  .estimate-total{border-bottom:.65mm solid var(--orange);padding:6mm 0;margin-bottom:6mm}
+  .estimate-total strong{display:block;color:var(--blue);font-size:27pt;font-weight:800;letter-spacing:-.03em}
+  .estimate-total span{font-weight:680;align-self:flex-end;padding-bottom:2mm}
+  .estimate-sheet p{margin-bottom:3mm}
+  .estimate-contact{margin-top:auto;padding-top:7mm;border-top:.25mm solid #c8d6e2}
+  .estimate-contact h2{font-size:15pt;letter-spacing:-.02em;margin-bottom:3mm}
+  .estimate-contact div{flex-wrap:wrap;margin-top:6mm;color:var(--blue);font-size:11pt;font-weight:740}
+}

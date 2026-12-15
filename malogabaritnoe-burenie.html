@@ -14,9 +14,12 @@
   <link rel="preload" href="assets/plate-compact.webp" as="image">
   <link rel="preload" href="assets/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/manrope-lat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="interiors.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=daecc2a265">
+  <link rel="stylesheet" href="interiors.css?v=3496e63c04">
+  <link rel="stylesheet" href="depth.css?v=42938f2c99">
+  <link rel="stylesheet" href="quote-print.css?v=8199b511a2">
+  <script defer src="quote-print.js?v=ef2f64e069"></script>
+  <script defer src="app.js?v=d09004af73"></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Аква Хаус","telephone":["+79265057673","+79853511000"],"email":"info@gk-aquahouse.ru","areaServed":["Московская область","Тульская область"],"address":{"@type":"PostalAddress","addressCountry":"RU","addressRegion":"Московская область","addressLocality":"Старая Ситня","streetAddress":"ул. Совхозная, д. 2б"}}
   </script>
@@ -56,6 +59,7 @@
 <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2c-2 4-7 8-7 13a7 7 0 0 0 14 0c0-5-5-9-7-13Z"/><path d="M8.5 15a4 4 0 0 0 3 3.5"/></symbol>
 
 </svg>
+<a href="#main" class="skip-main">К содержанию</a>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="AquaHouse, главная"><img src="assets/aqua-house.svg" width="302" height="68" alt="AquaHouse"></a>
@@ -68,12 +72,12 @@
     </nav>
     <div class="header-actions">
       <a class="phone" href="tel:+79265057673" aria-label="Позвонить +7 926 050-76-73"><svg class="icon"><use href="#phone"/></svg><span>+7 (926) 050-76-73</span></a>
-      <button class="btn outline" data-lead="0">Заказать звонок</button>
+      <a class="btn outline calc-shortcut" href="#prices"><svg class="icon" aria-hidden="true"><use href="#calc"/></svg>Рассчитать</a>
       <button class="menu-toggle" aria-label="Открыть меню" aria-controls="navigation" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
-<main>
+<main id="main" tabindex="-1">
 <section class="service-lead paper"><div class="wrap">
     <div class="lead-story">
       <nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><a href="uslugi.html">Услуги</a><span aria-current="page">Малогабаритное бурение</span></nav><h1>Малогабаритное<br><em>бурение</em></h1>
@@ -92,8 +96,8 @@
     </div>
   </div></section><nav class="chapter" aria-label="На странице"><div class="wrap">
     <a href="#selection"><span>01</span>Выбор решения<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a href="#prices"><span>02</span>Расчёт стоимости<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a href="#process"><span>03</span>Этапы работ<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a href="#faq"><span>04</span>Вопросы и ответы<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-  </div></nav><section class="wrap block choice-block" id="selection" data-job="7">
-     <div class="choice-copy"><span class="kicker">Малогабаритное бурение</span><h2>Какую трубу установить?</h2><p>Заранее наметим проезд между домом, деревьями и клумбами. Возможность бурения и выбор места инженер подтвердит после осмотра участка.</p>
+  </div></nav><section class="wrap block choice-block" id="selection" data-service="Малогабаритное бурение" data-job="7">
+     <div class="choice-copy"><h2>Какую трубу установить?</h2><p>Заранее наметим проезд между домом, деревьями и клумбами. Возможность бурения и выбор места инженер подтвердит после осмотра участка.</p>
        <div class="pickers">
          <button data-option="0" aria-pressed="true" aria-controls="variant-0"><i></i>Сталь Ø133 мм<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button data-option="1" aria-pressed="false" aria-controls="variant-1"><i></i>Сталь и ПНД<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
        </div>
@@ -142,15 +146,16 @@
         <label for="depth">Глубина скважины</label>
         <div class="stepper">
           <button type="button" aria-label="Уменьшить глубину на 1 метр" data-meters="-1">−</button>
-          <span><input id="depth-number" type="number" value="50" min="25" max="160" inputmode="numeric" aria-label="Глубина скважины в метрах"> м</span>
+          <span><input id="depth-number" type="number" value="50" min="25" max="160" step="1" required inputmode="numeric" aria-label="Глубина скважины в метрах" aria-describedby="depth-feedback"> м</span>
           <button type="button" aria-label="Увеличить глубину на 1 метр" data-meters="1">+</button>
         </div>
       </div>
       <div class="ruler">
-        <input id="depth" type="range" min="25" max="160" step="1" value="50">
+        <input id="depth" type="range" min="25" max="160" step="1" value="50" aria-describedby="depth-feedback">
         <div class="scale" aria-hidden="true"></div>
         <div class="pointer" aria-hidden="true"></div>
       </div>
+      <p id="depth-feedback" role="status" aria-atomic="true"></p>
     </div>
 
         </div>
@@ -180,7 +185,7 @@
             </g>
           </svg>
           <p>Насос, автоматику и подвод воды к дому рассчитываем отдельно.</p>
-          <button class="btn primary" data-lead="1">Получить точную смету</button>
+          <button class="btn primary" data-lead="1">Открыть смету</button>
           <button class="text-btn" data-lead="6">Помогите определить глубину</button>
           <div class="save-quote"><button id="copy-quote"><svg class="icon"><use href="#copy"/></svg>Скопировать расчёт</button><button id="print-quote"><svg class="icon"><use href="#print"/></svg>Распечатать</button></div>
           <output id="copy-status"></output>
@@ -188,7 +193,7 @@
       </div>
     </div>
   </section>
-<section class="process blueprint" id="process"><div class="wrap block"><span class="kicker">Этапы работы</span><h2>Как пройдёт бурение в саду</h2><div class="steps"><article><b>01</b><h3>Проверяем доступ</h3><p>Измеряем проезд и определяем место для установки.</p></article><article><b>02</b><h3>Защищаем участок</h3><p>Укрываем насаждения вблизи точки бурения и размещаем технику.</p></article><article><b>03</b><h3>Бурим и убираем</h3><p>Устанавливаем обсадные трубы и приводим в порядок рабочую площадку.</p></article></div></div></section><section class="wrap faq block" id="faq"><div class="faq-aside"><span class="kicker">Консультация</span><h2>Вопросы<br> и ответы</h2>
+<section class="process blueprint" id="process"><div class="wrap block"><div class="process-heading"><h2>Как пройдёт бурение в саду</h2><a class="jump" href="raboty.html#work-0">Фото работ <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div><div class="steps"><article><b>01</b><h3>Проверяем доступ</h3><p>Измеряем проезд и определяем место для установки.</p></article><article><b>02</b><h3>Защищаем участок</h3><p>Укрываем насаждения вблизи точки бурения и размещаем технику.</p></article><article><b>03</b><h3>Бурим и убираем</h3><p>Устанавливаем обсадные трубы и приводим в порядок рабочую площадку.</p></article></div></div></section><section class="wrap faq block" id="faq"><div class="faq-aside"><h2>Вопросы<br> и ответы</h2>
     <button class="btn outline" data-lead="7" data-question>Задать свой вопрос</button></div>
     <div><details><summary>Какую глубину можно пройти?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><p>Компактной установкой бурим до 160 м. Если вода залегает глубже, обсудим возможность подъезда стандартной установки.</p></details><details><summary>Как проверить, пройдёт ли техника?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><p>Измерьте ширину ворот и самое узкое место на пути к скважине. При выезде инженер также проверит высоту проезда и уклон.</p></details><details><summary>Бесплатен ли осмотр?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><p>Да. Выезд инженера на участок, предварительный осмотр и расчёт стоимости бесплатны.</p></details></div></section><section class="wrap directory block related">
     <div class="section-top"><h2>Другие услуги</h2><a class="jump" href="uslugi.html">Схема участка<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
@@ -208,8 +213,8 @@
     </a>
     </div>
   </section><section class="visit-banner paper"><div class="wrap">
-    <div><span class="kicker">Выезд инженера</span><h2>Начнём с осмотра<br><em>вашего участка</em></h2>
-      <p>Инженер приедет, проверит условия на месте и составит смету. Выезд и расчёт бесплатны.</p>
+    <div><h2>Начнём с осмотра<br><em>вашего участка</em></h2>
+      <p>Инженер проверит подъезд, поможет выбрать место для работ и составит смету. Выезд и расчёт бесплатны.</p>
       <button class="btn primary" data-lead="6" data-detail="Малогабаритное бурение">Пригласить инженера <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
     </div><img loading="lazy" class="" src="assets/plate-visit.webp" alt="Каска инженера на чертежах загородного дома">
   </div></section>
@@ -250,12 +255,19 @@
 <dialog id="order" aria-labelledby="form-title">
   <button class="close" aria-label="Закрыть форму" data-close><svg class="icon"><use href="#cross"/></svg></button>
   <div class="dialog-body">
-    <div class="form-brand"><img src="assets/aqua-mark.svg" width="40" height="32" alt="AquaHouse"></div>
+    <img class="demo-logo" src="assets/aqua-house.svg" width="160" height="36" alt="AquaHouse">
     <h2 id="form-title">Связаться с нами</h2>
-    <p>Это демоверсия. Для консультации позвоните в «Аква Хаус» или напишите на почту.</p>
+    <p id="demo-hint"></p>
     <div id="estimate-copy" hidden></div>
-    <a class="btn primary" style="color:white" href="tel:+79265057673">+7 (926) 050-76-73</a>
-    <a class="btn outline" style="margin-top:12px" id="demo-email" href="mailto:info@gk-aquahouse.ru">Написать на почту</a>
+    <p id="estimate-notice" hidden>Насос, автоматика и подвод воды в дом оплачиваются отдельно. Точную глубину определим во время бурения.</p>
+    <div id="demo-save" hidden>
+      <button type="button" class="jump" id="demo-copy"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>Скопировать</button>
+      <button type="button" class="jump" id="demo-print"><svg class="icon" aria-hidden="true"><use href="#print"/></svg>Печать / PDF</button>
+    </div>
+    <output id="demo-status"></output>
+    <a class="btn primary" href="tel:+79265057673"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>+7 (926) 050-76-73</a>
+    <a class="btn outline" id="demo-email" href="mailto:info@gk-aquahouse.ru">Написать на почту</a>
+
   </div>
 </dialog>
 <dialog id="policy" aria-labelledby="policy-title">
